@@ -1,0 +1,614 @@
+/* ============================================================
+   UserPrefs admin styles
+   Dark, premium, Wandzilak voice. Scoped under .userprefs-wrap
+   so it never bleeds into the rest of the WP admin.
+   ============================================================ */
+
+/* Paint the entire admin content area dark on our settings page so the wrap blends edge-to-edge instead of floating in a white WP-default content area. Selectors target body.settings_page_userprefs which WP adds automatically on add_options_page screens. */
+body.settings_page_userprefs #wpcontent,
+body.settings_page_userprefs #wpbody,
+body.settings_page_userprefs #wpbody-content,
+body.settings_page_userprefs.wp-admin {
+	background: #0f1117 !important;
+}
+body.settings_page_userprefs #wpfooter {
+	color: #6a6f85 !important;
+}
+
+.userprefs-wrap {
+	--up-bg:          #0f1117;
+	--up-surface:     #1a1d27;
+	--up-surface-2:   #232735;
+	--up-border:      #2a2d3a;
+	--up-border-soft: rgba(255, 255, 255, 0.06);
+	--up-accent:      #1A6FB8;
+	--up-accent-2:    #3B8DD8;
+	--up-accent-glow: rgba(26, 111, 184, 0.18);
+	--up-text:        #e8eaf0;
+	--up-muted:       #8b8fa8;
+	--up-success:     #2ecc71;
+	--up-warning:     #f0a500;
+	--up-danger:      #ff5a5f;
+	--up-font-body:   'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--up-font-mono:   'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	max-width: 1080px;
+	margin: 24px auto 48px;
+	padding: 32px;
+	background: var(--up-bg);
+	color: var(--up-text);
+	font-family: var(--up-font-body);
+	font-size: 14px;
+	line-height: 1.5;
+	border-radius: 12px;
+	border: 1px solid var(--up-border);
+	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+.userprefs-wrap *,
+.userprefs-wrap *::before,
+.userprefs-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+
+.userprefs-header {
+	margin-bottom: 24px;
+}
+
+.userprefs-header h1 {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 8px;
+	font-size: 28px;
+	font-weight: 600;
+	color: var(--up-text);
+	line-height: 1;
+}
+
+.userprefs-header h1 small {
+	font-size: 13px;
+	font-weight: 400;
+	color: var(--up-muted);
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.userprefs-mark {
+	display: inline-block;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	background:
+		radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25), transparent 60%),
+		linear-gradient(135deg, var(--up-accent), #0d5494);
+	box-shadow: 0 4px 16px var(--up-accent-glow);
+}
+
+.userprefs-tagline {
+	margin: 0;
+	color: var(--up-muted);
+	font-size: 14px;
+	max-width: 640px;
+}
+
+/* ── Toast ──────────────────────────────────────────────── */
+
+.userprefs-toast {
+	padding: 12px 16px;
+	margin-bottom: 16px;
+	border-radius: 8px;
+	border: 1px solid var(--up-border);
+	background: var(--up-surface);
+}
+
+.userprefs-toast--success {
+	border-color: rgba(46, 204, 113, 0.35);
+	background: rgba(46, 204, 113, 0.08);
+	color: var(--up-success);
+}
+
+/* ── Cards ──────────────────────────────────────────────── */
+
+.userprefs-card {
+	position: relative;
+	margin-bottom: 20px;
+	padding: 24px;
+	background: var(--up-surface);
+	border: 1px solid var(--up-border);
+	border-radius: 12px;
+	overflow: hidden;
+	transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Shimmer — static edge-light overlay, never animated.
+   ::before handles top + bottom edges, ::after handles left + right. */
+
+.userprefs-card::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 1;
+	background:
+		linear-gradient(90deg, transparent, rgba(255,255,255,0.16) 40%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.16) 60%, transparent) center top / 70% 1px no-repeat,
+		linear-gradient(90deg, transparent, rgba(59, 141, 216, 0.32) 25%, rgba(59, 141, 216, 0.55) 40%, rgba(89, 167, 232, 0.75) 50%, rgba(59, 141, 216, 0.55) 60%, rgba(59, 141, 216, 0.32) 75%, transparent) center bottom / 90% 1px no-repeat;
+	transition: background 0.35s ease;
+}
+
+.userprefs-card::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 1;
+	background:
+		linear-gradient(180deg, transparent 15%, rgba(255,255,255,0.16) 40%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.16) 60%, transparent 85%) left center / 1px 70% no-repeat,
+		linear-gradient(180deg, transparent 15%, rgba(255,255,255,0.16) 40%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.16) 60%, transparent 85%) right center / 1px 70% no-repeat;
+	transition: background 0.35s ease;
+}
+
+.userprefs-card:hover {
+	border-color: rgba(59, 141, 216, 0.4);
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4), 0 0 16px var(--up-accent-glow);
+}
+
+.userprefs-card:hover::before {
+	background:
+		linear-gradient(90deg, transparent, rgba(59, 141, 216, 0.28) 40%, rgba(59, 141, 216, 0.45) 50%, rgba(59, 141, 216, 0.28) 60%, transparent) center top / 90% 1px no-repeat,
+		linear-gradient(90deg, transparent 2%, rgba(59, 141, 216, 0.45) 20%, rgba(89, 167, 232, 0.80) 40%, rgba(120, 188, 240, 0.98) 50%, rgba(89, 167, 232, 0.80) 60%, rgba(59, 141, 216, 0.45) 80%, transparent 98%) center bottom / 100% 1px no-repeat;
+}
+
+.userprefs-card:hover::after {
+	background:
+		linear-gradient(180deg, transparent 10%, rgba(59, 141, 216, 0.22) 30%, rgba(89, 167, 232, 0.40) 50%, rgba(59, 141, 216, 0.22) 70%, transparent 90%) left center / 1px 80% no-repeat,
+		linear-gradient(180deg, transparent 10%, rgba(59, 141, 216, 0.22) 30%, rgba(89, 167, 232, 0.40) 50%, rgba(59, 141, 216, 0.22) 70%, transparent 90%) right center / 1px 80% no-repeat;
+}
+
+/* Make sure card children sit above the shimmer pseudo overlays. */
+.userprefs-card > * {
+	position: relative;
+	z-index: 2;
+}
+
+.userprefs-card__head {
+	margin-bottom: 20px;
+}
+
+.userprefs-card__head h2 {
+	margin: 0 0 4px;
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--up-text);
+	letter-spacing: -0.01em;
+}
+
+.userprefs-card__desc {
+	margin: 0;
+	color: var(--up-muted);
+	font-size: 13px;
+	max-width: 720px;
+}
+
+.userprefs-card__foot {
+	margin-top: 20px;
+	padding-top: 20px;
+	border-top: 1px solid var(--up-border-soft);
+}
+
+/* ── Informational note (branding by plan) ─────────────── */
+
+.userprefs-notice {
+	margin: 0;
+	padding: 12px 16px;
+	border-left: 3px solid var(--up-accent-2);
+	background: var(--up-accent-glow);
+	border-radius: 6px;
+	color: var(--up-text);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.userprefs-notice a {
+	color: var(--up-accent-2);
+	margin-left: 4px;
+}
+
+.userprefs-grid__full {
+	grid-column: 1 / -1;
+}
+
+/* ── Form fields ────────────────────────────────────────── */
+
+.userprefs-grid {
+	display: grid;
+	gap: 16px;
+}
+
+.userprefs-grid--config {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.userprefs-grid--license {
+	grid-template-columns: 1fr 1fr;
+	align-items: end;
+}
+
+.userprefs-grid--license .userprefs-verify-feedback {
+	grid-column: 1 / -1;
+}
+
+.userprefs-grid--license .userprefs-field--actions {
+	grid-column: 1 / -1;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+@media (max-width: 720px) {
+	.userprefs-grid--config,
+	.userprefs-grid--license {
+		grid-template-columns: 1fr;
+	}
+}
+
+.userprefs-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.userprefs-field__label {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--up-muted);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.userprefs-field__hint {
+	font-size: 12px;
+	color: var(--up-muted);
+}
+
+.userprefs-field input[type="text"],
+.userprefs-field input[type="url"],
+.userprefs-field select {
+	width: 100%;
+	padding: 9px 12px;
+	background: var(--up-surface-2);
+	color: var(--up-text);
+	border: 1px solid var(--up-border);
+	border-radius: 6px;
+	font-family: var(--up-font-body);
+	font-size: 13px;
+	line-height: 1.4;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+	box-shadow: none;
+	outline: none;
+}
+
+.userprefs-field input[type="text"]:focus,
+.userprefs-field input[type="url"]:focus,
+.userprefs-field select:focus {
+	border-color: var(--up-accent-2);
+	box-shadow: 0 0 0 3px var(--up-accent-glow);
+}
+
+.userprefs-field input[readonly] {
+	color: var(--up-muted);
+	background: rgba(255, 255, 255, 0.02);
+}
+
+.userprefs-color-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.userprefs-color-row input[type="color"] {
+	width: 44px;
+	height: 36px;
+	padding: 2px;
+	background: var(--up-surface-2);
+	border: 1px solid var(--up-border);
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.userprefs-color-row input[type="text"] {
+	font-family: var(--up-font-mono);
+	max-width: 140px;
+	text-transform: uppercase;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+
+.userprefs-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 9px 18px;
+	font-family: var(--up-font-body);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	border-radius: 6px;
+	border: 1px solid transparent;
+	cursor: pointer;
+	transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.userprefs-btn:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 3px var(--up-accent-glow);
+}
+
+.userprefs-btn--primary {
+	background: var(--up-accent);
+	color: #ffffff;
+	border-color: var(--up-accent);
+}
+
+.userprefs-btn--primary:hover {
+	background: var(--up-accent-2);
+	border-color: var(--up-accent-2);
+	box-shadow: 0 4px 16px var(--up-accent-glow);
+}
+
+.userprefs-btn--primary.is-copied,
+.userprefs-btn--primary.is-placed {
+	background: var(--up-success);
+	border-color: var(--up-success);
+}
+
+.userprefs-btn--secondary {
+	background: transparent;
+	color: var(--up-text);
+	border-color: var(--up-border);
+}
+
+.userprefs-btn--secondary:hover {
+	border-color: var(--up-accent-2);
+	color: var(--up-accent-2);
+}
+
+.userprefs-btn--secondary[data-placed="1"] {
+	color: var(--up-success);
+	border-color: rgba(46, 204, 113, 0.4);
+}
+
+.userprefs-btn[disabled] {
+	opacity: 0.5;
+	cursor: not-allowed;
+	transform: none !important;
+	box-shadow: none !important;
+}
+
+/* ── Plan badge ──────────────────────────────────────────── */
+
+.userprefs-plan-badge {
+	display: inline-flex;
+	align-items: center;
+}
+
+.userprefs-badge {
+	display: inline-block;
+	padding: 4px 10px;
+	font-family: var(--up-font-mono);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	border-radius: 999px;
+	border: 1px solid currentColor;
+	background: rgba(255, 255, 255, 0.02);
+}
+
+.userprefs-badge--free      { color: var(--up-muted); }
+.userprefs-badge--single    { color: var(--up-accent-2); }
+.userprefs-badge--agency    { color: #a78bfa; }
+.userprefs-badge--unlimited { color: var(--up-warning); }
+
+/* ── Verify feedback ─────────────────────────────────────── */
+
+.userprefs-verify-feedback {
+	font-size: 13px;
+	color: var(--up-muted);
+	min-height: 18px;
+}
+
+.userprefs-verify-feedback.is-success {
+	color: var(--up-success);
+}
+
+.userprefs-verify-feedback.is-error {
+	color: var(--up-danger);
+}
+
+/* ── Preview ─────────────────────────────────────────────── */
+
+.userprefs-preview-label {
+	display: block;
+	margin-bottom: 8px;
+}
+
+/* WP core `.wp-admin textarea` rules apply by default; without !important on background/color those defaults win and the preview renders white-on-light-gray. !important here is scoped to .userprefs-preview which only exists inside our settings page, so it doesn't bleed. */
+.userprefs-wrap .userprefs-preview {
+	width: 100%;
+	padding: 14px 16px;
+	background: #0a0d14 !important;
+	color: #d6dceb !important;
+	border: 1px solid var(--up-border) !important;
+	border-radius: 8px;
+	font-family: var(--up-font-mono);
+	font-size: 12.5px;
+	line-height: 1.5;
+	resize: vertical;
+	min-height: 180px;
+	white-space: pre;
+	tab-size: 2;
+	box-shadow: none !important;
+}
+
+.userprefs-wrap .userprefs-preview:focus {
+	outline: none !important;
+	border-color: var(--up-accent-2) !important;
+	box-shadow: 0 0 0 3px var(--up-accent-glow) !important;
+}
+
+.userprefs-script-actions {
+	margin-top: 16px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.userprefs-script-feedback {
+	font-size: 13px;
+	color: var(--up-muted);
+	min-height: 18px;
+}
+
+.userprefs-script-feedback.is-success {
+	color: var(--up-success);
+}
+
+.userprefs-script-feedback.is-error {
+	color: var(--up-danger);
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+
+.userprefs-footer {
+	margin-top: 24px;
+	padding-top: 16px;
+	border-top: 1px solid var(--up-border-soft);
+	color: var(--up-muted);
+	font-size: 12px;
+	text-align: center;
+}
+
+.userprefs-footer a {
+	color: var(--up-accent-2);
+	text-decoration: none;
+}
+
+.userprefs-footer a:hover {
+	text-decoration: underline;
+}
+
+/* ── WordPress overrides — keep the wrapper's look stable ── */
+
+.userprefs-wrap h1 { padding: 0; }
+.userprefs-wrap a:focus { box-shadow: none; }
+
+/* ── Connect this site (1.8.0) ───────────────────────────── */
+
+.userprefs-toast--error {
+	border-color: rgba(255, 90, 95, 0.4);
+	background: rgba(255, 90, 95, 0.08);
+	color: var(--up-text);
+}
+
+.userprefs-connect-list {
+	margin: 0 0 16px;
+	padding-left: 20px;
+	list-style: disc;
+	color: var(--up-text);
+	max-width: 760px;
+}
+
+.userprefs-connect-list li {
+	margin: 0 0 6px;
+}
+
+.userprefs-consent {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	color: var(--up-text);
+}
+
+.userprefs-consent input[type="checkbox"] {
+	margin-top: 2px;
+}
+
+.userprefs-consent a,
+.userprefs-connected-plan a {
+	color: var(--up-accent-2);
+}
+
+.userprefs-connected-plan {
+	margin: 0 0 16px;
+}
+
+.userprefs-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 32px;
+	margin-bottom: 12px;
+}
+
+.userprefs-stat {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+}
+
+.userprefs-stat__value {
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.1;
+	color: var(--up-text);
+}
+
+.userprefs-stat__label {
+	color: var(--up-muted);
+	font-size: 12px;
+}
+
+.userprefs-bars {
+	display: flex;
+	align-items: flex-end;
+	gap: 3px;
+	height: 72px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-bottom: 1px solid var(--up-border);
+}
+
+.userprefs-bars__day {
+	display: flex;
+	align-items: flex-end;
+	flex: 1 1 0;
+	height: 100%;
+	margin: 0;
+}
+
+.userprefs-bars__bar {
+	display: block;
+	width: 100%;
+	background: var(--up-accent-2);
+	border-radius: 2px 2px 0 0;
+}
+
+.userprefs-stats__label {
+	margin: 8px 0 0;
+	color: var(--up-muted);
+	font-size: 12px;
+}
+
+.userprefs-connected-note {
+	margin-top: 16px;
+}
+
+.userprefs-disconnect-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
